@@ -1,7 +1,8 @@
 # Portfolio: context for AI agents
 
 This is the single source of truth for every AI agent working in this repository.
-`CLAUDE.md` and `GEMINI.md` only import this file, so edit project rules here.
+`CLAUDE.md` and `GEMINI.md` only import this file, so edit project rules here or in
+`docs/convention/`, never in those two.
 
 ## What we are building
 
@@ -18,7 +19,7 @@ the 3D concepts behind a change.
 
 ## Rules
 
-- Never commit or push unless the owner explicitly asks.
+- Never commit or push unless the owner explicitly asks, and never push directly to `main`.
 - Do not invent the owner's biography, projects or technologies. Ask for them.
 - Keep to the structure below. If a change needs a new top-level folder, update this file with it.
 
@@ -60,6 +61,7 @@ check visual changes in the browser.
 ```text
 blender/              Blender source files (.blend); not shipped to visitors
   reference/          Reference images for modelling, such as the owner's photo
+docs/convention/      Rules for writing code and using Git
 public/
   models/             Exported .glb files, served at /models/<name>.glb
   textures/           Textures loaded at runtime, served at /textures/<name>
@@ -84,12 +86,11 @@ Empty folders contain a `.gitkeep`. Delete it once the folder has a real file.
 
 ## Conventions
 
-- One component per file, in PascalCase, as the default export. Hooks are named `useSomething.ts`.
-- Files in `src/scene/` return Three.js elements. HTML there needs drei's `<Html>`.
-- Put content in `src/data/`, not inside components.
-- `verbatimModuleSyntax` is on, so import types with `import type`.
-- In `useFrame`, mutate refs and multiply motion by `delta`. Do not call `setState` every frame.
-- Give clickable objects a hover state and `useCursor`.
+Read the matching file before you change code, and follow it:
+
+- [docs/convention/common.md](docs/convention/common.md): Git, secrets, code style. Applies to every change.
+- [docs/convention/frontend.md](docs/convention/frontend.md): React, the 3D scene, animation, performance, styling.
+- [docs/convention/backend.md](docs/convention/backend.md): rules for a future backend. None exists yet.
 
 ## Adding a model from Blender
 
